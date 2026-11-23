@@ -17,3 +17,9 @@ Install Fabric API and the same ColoredM JAR on the client and server. For singl
 Build with JDK 25 and `./gradlew build` (Windows PowerShell: `.\gradlew.bat build`). The mod JAR is `build/libs/coloredm-1.2.0+26.3.jar`. To regenerate the 1.2.0 resource files, run `python tools/generate_colored_blocks.py` from the project directory.
 
 The source tree was originally reconstructed from the released 1.0.0 and 1.0.1 JARs. Author: Jemyz3653. MIT License.
+
+## AI development credits / Участие ИИ в разработке
+
+The first versions of ColoredM were created with Claude (Anthropic). Newer versions and subsequent updates are developed with ChatGPT (OpenAI).
+
+Первые версии ColoredM были созданы с помощью Claude (Anthropic). Новые версии и последующие обновления разрабатываются с помощью ChatGPT (OpenAI).
