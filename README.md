@@ -1,3 +1,11 @@
+## Minecraft 26.4 — 1.3.1+26.4
+
+Colored water uses unified fluid states; equipment textures and renderer registrations use the new client APIs.
+
+Requires Java 25, Fabric Loader 0.20.1+, and Fabric API 0.169.3+26.4 for Minecraft 26.4.
+
+[Download the 26.4 JAR](releases/coloredm-1.3.1+26.4.jar?raw=true).
+
 # ColoredM
 
 ColoredM adds 16 dye colors to blocks and items in Minecraft 26.3 on Fabric. The colors follow the textures in your active resource pack.

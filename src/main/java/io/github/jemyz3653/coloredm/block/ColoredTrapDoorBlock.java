@@ -9,7 +9,7 @@ public final class ColoredTrapDoorBlock extends TrapDoorBlock implements Colored
    private final DyeColor color;
 
    public ColoredTrapDoorBlock(DyeColor color, Properties properties) {
-      this(color, BlockSetType.OAK, properties);
+      this(color, BlockSetType.DEFAULT_WOOD, properties);
    }
 
    public ColoredTrapDoorBlock(DyeColor color, BlockSetType type, Properties properties) {

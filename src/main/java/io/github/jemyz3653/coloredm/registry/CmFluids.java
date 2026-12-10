@@ -47,8 +47,8 @@ public final class CmFluids {
 
    static {
       for (DyeColor var3 : DyeColor.values()) {
-         SOURCES.put(var3, Registry.register(BuiltInRegistries.FLUID, CmIds.id(CmIds.colored(var3, "water")), new ColoredWaterFluid.Source(var3)));
-         FLOWING.put(var3, Registry.register(BuiltInRegistries.FLUID, CmIds.id("flowing_" + CmIds.colored(var3, "water")), new ColoredWaterFluid.Flowing(var3)));
+         SOURCES.put(var3, Registry.register(BuiltInRegistries.FLUID, CmIds.id(CmIds.colored(var3, "water")), new ColoredWaterFluid(var3)));
+         FLOWING.put(var3, SOURCES.get(var3));
       }
 
       for (DyeColor var7 : DyeColor.values()) {
@@ -57,7 +57,7 @@ public final class CmFluids {
             (LiquidBlock)CmBlocks.register(
                CmIds.colored(var7, "water"),
                var1 -> new ColoredLiquidBlock(var7, SOURCES.get(var7), var1),
-               Properties.ofFullCopy(Blocks.WATER).mapColor(var7.getMapColor())
+               Properties.ofFullCopy(Blocks.WATER).mapColor(net.minecraft.world.level.material.MapColor.DYE_TO_DEFAULT_COLOR.pick(var7))
             )
          );
       }

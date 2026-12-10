@@ -9,7 +9,7 @@ public final class ColoredDoorBlock extends DoorBlock implements Colored {
    private final DyeColor color;
 
    public ColoredDoorBlock(DyeColor color, Properties properties) {
-      this(color, BlockSetType.OAK, properties);
+      this(color, BlockSetType.DEFAULT_WOOD, properties);
    }
 
    public ColoredDoorBlock(DyeColor color, BlockSetType type, Properties properties) {

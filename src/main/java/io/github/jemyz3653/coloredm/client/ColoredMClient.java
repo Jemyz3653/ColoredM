@@ -7,7 +7,7 @@ import io.github.jemyz3653.coloredm.registry.CmFluids;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.fabricmc.fabric.api.client.rendering.v1.SpriteSourceRegistry;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.renderer.block.FluidModel.Unbaked;
@@ -23,10 +23,13 @@ public final class ColoredMClient implements ClientModInitializer {
       ModelLoadingPlugin.register(new ModdedPotModels());
 
       for (DyeColor var4 : DyeColor.values()) {
-         EntityRendererRegistry.register(CmEntities.itemFrame(var4), ItemFrameRenderer::new);
+         EntityRenderers.register(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER, CmEntities.itemFrame(var4), new net.minecraft.client.renderer.entity.EntityRendererProvider<io.github.jemyz3653.coloredm.entity.ColoredItemFrame>() {
+            @Override public net.minecraft.client.renderer.entity.EntityRenderer<io.github.jemyz3653.coloredm.entity.ColoredItemFrame, ?> create(net.minecraft.client.renderer.entity.EntityRendererProvider.Context context) {
+                return new ItemFrameRenderer<>(context);
+            }
+         });
          FluidRenderingRegistry.register(
             CmFluids.source(var4),
-            CmFluids.flowing(var4),
             new Unbaked(
                new Material(Identifier.withDefaultNamespace("block/water_still")),
                new Material(Identifier.withDefaultNamespace("block/water_flow")),
@@ -38,7 +41,7 @@ public final class ColoredMClient implements ClientModInitializer {
    }
 
    static int waterTint(DyeColor var0) {
-      int var1 = var0.getTextureDiffuseColor();
+      int var1 = net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(var0);
       int var2 = var1 >> 16 & 0xFF;
       int var3 = var1 >> 8 & 0xFF;
       int var4 = var1 & 0xFF;

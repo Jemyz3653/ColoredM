@@ -3,14 +3,14 @@ package io.github.jemyz3653.coloredm.client.dye;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Comparator;
-import net.minecraft.client.renderer.texture.SimpleTexture;
+import net.minecraft.client.renderer.texture.TextureProvider2d;
 import net.minecraft.client.renderer.texture.TextureContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.DyeColor;
 import org.jspecify.annotations.Nullable;
 
-public class DyedTexture extends SimpleTexture {
+public class DyedTexture extends TextureProvider2d {
    private static final String PREFIX = "textures/entity/equipment/";
    private static final DyeColor[] LONGEST_NAME_FIRST = Arrays.stream(DyeColor.values())
       .sorted(Comparator.<DyeColor>comparingInt(var0 -> var0.getName().length()).reversed())
@@ -20,7 +20,7 @@ public class DyedTexture extends SimpleTexture {
    private final Mask mask;
 
    private DyedTexture(Identifier var1, Identifier var2, DyeColor var3, Mask var4) {
-      super(var1);
+      super();
       this.base = var2;
       this.color = var3;
       this.mask = var4;
@@ -49,7 +49,7 @@ public class DyedTexture extends SimpleTexture {
    }
 
    @Override
-   public TextureContents loadContents(ResourceManager var1) throws IOException {
+   public TextureContents prepareState(ResourceManager var1, Identifier location) throws IOException {
       TextureContents var2 = TextureContents.load(var1, this.base);
 
       try {

@@ -42,12 +42,12 @@ public final class CmItems {
    private CmItems() {
    }
 
-   private static Equippable saddleEquippable(DyeColor var0) {
+   private static Equippable saddleEquippable(DyeColor var0, net.minecraft.core.HolderLookup.Provider registries) {
       ResourceKey var1 = ResourceKey.create(EquipmentAssets.ROOT_ID, CmIds.id(CmIds.colored(var0, "saddle")));
       return Equippable.builder(EquipmentSlot.SADDLE)
          .setEquipSound(SoundEvents.HORSE_SADDLE)
          .setAsset(var1)
-         .setAllowedEntities(BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.ENTITY_TYPE).getOrThrow(EntityTypeTags.CAN_EQUIP_SADDLE))
+         .setAllowedEntities(registries.lookupOrThrow(Registries.ENTITY_TYPE).getOrThrow(EntityTypeTags.CAN_EQUIP_SADDLE))
          .setEquipOnInteract(true)
          .setCanBeSheared(true)
          .setShearingSound(SoundEvents.SADDLE_UNEQUIP)
@@ -148,7 +148,7 @@ public final class CmItems {
 
       for (DyeColor var11 : DyeColor.values()) {
          SADDLES.put(
-            var11, item(CmIds.colored(var11, "saddle"), Item::new, new Properties().stacksTo(1).component(DataComponents.EQUIPPABLE, saddleEquippable(var11)))
+            var11, item(CmIds.colored(var11, "saddle"), Item::new, new Properties().stacksTo(1).delayedComponent(DataComponents.EQUIPPABLE, registries -> saddleEquippable(var11, registries)))
          );
       }
 

@@ -9,7 +9,7 @@ public final class ColoredSandBlock extends SandBlock implements Colored {
    private final DyeColor color;
 
    public ColoredSandBlock(DyeColor color, Properties properties) {
-      super(new ColorRGBA(color.getTextureDiffuseColor()), properties);
+      super(new ColorRGBA(net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(color)), properties);
       this.color = color;
    }
 

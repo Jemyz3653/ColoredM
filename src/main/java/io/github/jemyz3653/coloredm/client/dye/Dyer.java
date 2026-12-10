@@ -12,7 +12,7 @@ public final class Dyer {
    }
 
    public static void dye(NativeImage var0, DyeColor var1, Mask var2) {
-      dye(var0, var1.getTextureDiffuseColor(), var2);
+      dye(var0, net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(var1), var2);
    }
 
    public static void dye(NativeImage var0, int var1, Mask var2) {

@@ -52,7 +52,7 @@ public final class CmBlocks {
       for (DyeColor var8 : DyeColor.values()) {
          Properties var9 = Properties.ofFullCopy(var1);
          if (var2) {
-            var9.mapColor(var8.getMapColor());
+            var9.mapColor(net.minecraft.world.level.material.MapColor.DYE_TO_DEFAULT_COLOR.pick(var8));
          }
 
          Block var10 = register(CmIds.colored(var8, var0.id()), var2x -> (Block)var3.apply(var8, var2x), var9);
@@ -165,11 +165,11 @@ public final class CmBlocks {
       family(Family.TRAPDOOR, Blocks.OAK_TRAPDOOR, true, ColoredTrapDoorBlock::new);
       family(Family.SAND, Blocks.SAND, true, ColoredSandBlock::new);
       family(Family.ACACIA_DOOR, Blocks.ACACIA_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.ACACIA_DOOR).type(), properties));
-      family(Family.ACACIA_TRAPDOOR, Blocks.ACACIA_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.ACACIA, properties));
+      family(Family.ACACIA_TRAPDOOR, Blocks.ACACIA_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.DEFAULT_WOOD, properties));
       family(Family.BAMBOO_DOOR, Blocks.BAMBOO_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.BAMBOO_DOOR).type(), properties));
       family(Family.BAMBOO_TRAPDOOR, Blocks.BAMBOO_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.BAMBOO, properties));
       family(Family.BIRCH_DOOR, Blocks.BIRCH_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.BIRCH_DOOR).type(), properties));
-      family(Family.BIRCH_TRAPDOOR, Blocks.BIRCH_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.BIRCH, properties));
+      family(Family.BIRCH_TRAPDOOR, Blocks.BIRCH_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.DEFAULT_WOOD, properties));
       family(Family.CHERRY_DOOR, Blocks.CHERRY_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.CHERRY_DOOR).type(), properties));
       family(Family.CHERRY_TRAPDOOR, Blocks.CHERRY_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.CHERRY, properties));
       family(Family.COPPER_DOOR, BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "copper_door")), true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "copper_door"))).type(), properties));
@@ -177,23 +177,23 @@ public final class CmBlocks {
       family(Family.CRIMSON_DOOR, Blocks.CRIMSON_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.CRIMSON_DOOR).type(), properties));
       family(Family.CRIMSON_TRAPDOOR, Blocks.CRIMSON_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.CRIMSON, properties));
       family(Family.DARK_OAK_DOOR, Blocks.DARK_OAK_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.DARK_OAK_DOOR).type(), properties));
-      family(Family.DARK_OAK_TRAPDOOR, Blocks.DARK_OAK_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.DARK_OAK, properties));
+      family(Family.DARK_OAK_TRAPDOOR, Blocks.DARK_OAK_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.DEFAULT_WOOD, properties));
       family(Family.EXPOSED_COPPER_DOOR, BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "exposed_copper_door")), true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "exposed_copper_door"))).type(), properties));
       family(Family.EXPOSED_COPPER_TRAPDOOR, BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "exposed_copper_trapdoor")), true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.COPPER, properties));
       family(Family.IRON_DOOR, Blocks.IRON_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.IRON_DOOR).type(), properties));
       family(Family.IRON_TRAPDOOR, Blocks.IRON_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.IRON, properties));
       family(Family.JUNGLE_DOOR, Blocks.JUNGLE_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.JUNGLE_DOOR).type(), properties));
-      family(Family.JUNGLE_TRAPDOOR, Blocks.JUNGLE_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.JUNGLE, properties));
+      family(Family.JUNGLE_TRAPDOOR, Blocks.JUNGLE_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.DEFAULT_WOOD, properties));
       family(Family.MANGROVE_DOOR, Blocks.MANGROVE_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.MANGROVE_DOOR).type(), properties));
-      family(Family.MANGROVE_TRAPDOOR, Blocks.MANGROVE_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.MANGROVE, properties));
+      family(Family.MANGROVE_TRAPDOOR, Blocks.MANGROVE_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.DEFAULT_WOOD, properties));
       family(Family.OXIDIZED_COPPER_DOOR, BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oxidized_copper_door")), true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oxidized_copper_door"))).type(), properties));
       family(Family.OXIDIZED_COPPER_TRAPDOOR, BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "oxidized_copper_trapdoor")), true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.COPPER, properties));
       family(Family.PALE_OAK_DOOR, Blocks.PALE_OAK_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.PALE_OAK_DOOR).type(), properties));
-      family(Family.PALE_OAK_TRAPDOOR, Blocks.PALE_OAK_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.PALE_OAK, properties));
+      family(Family.PALE_OAK_TRAPDOOR, Blocks.PALE_OAK_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.DEFAULT_WOOD, properties));
       family(Family.POPLAR_DOOR, Blocks.POPLAR_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.POPLAR_DOOR).type(), properties));
-      family(Family.POPLAR_TRAPDOOR, Blocks.POPLAR_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.POPLAR, properties));
+      family(Family.POPLAR_TRAPDOOR, Blocks.POPLAR_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.DEFAULT_WOOD, properties));
       family(Family.SPRUCE_DOOR, Blocks.SPRUCE_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.SPRUCE_DOOR).type(), properties));
-      family(Family.SPRUCE_TRAPDOOR, Blocks.SPRUCE_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.SPRUCE, properties));
+      family(Family.SPRUCE_TRAPDOOR, Blocks.SPRUCE_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.DEFAULT_WOOD, properties));
       family(Family.WARPED_DOOR, Blocks.WARPED_DOOR, true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)Blocks.WARPED_DOOR).type(), properties));
       family(Family.WARPED_TRAPDOOR, Blocks.WARPED_TRAPDOOR, true, (color, properties) -> new ColoredTrapDoorBlock(color, net.minecraft.world.level.block.state.properties.BlockSetType.WARPED, properties));
       family(Family.WAXED_COPPER_DOOR, BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "waxed_copper_door")), true, (color, properties) -> new ColoredDoorBlock(color, ((net.minecraft.world.level.block.DoorBlock)BuiltInRegistries.BLOCK.getValue(Identifier.fromNamespaceAndPath("minecraft", "waxed_copper_door"))).type(), properties));
