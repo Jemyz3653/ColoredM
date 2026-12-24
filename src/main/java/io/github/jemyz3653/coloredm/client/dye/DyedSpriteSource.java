@@ -29,11 +29,7 @@ public record DyedSpriteSource(Map<Identifier, Mask> textures, List<DyedSpriteSo
    );
 
    public static Identifier dyedId(Identifier var0, DyeColor var1) {
-      String var2 = var0.getPath();
-      int var3 = var2.lastIndexOf(47);
-      String var4 = var3 < 0 ? "" : var2.substring(0, var3 + 1);
-      String var5 = var3 < 0 ? var2 : var2.substring(var3 + 1);
-      return CmIds.id(var4 + var1.getName() + "_" + var5);
+      return io.github.jemyz3653.coloredm.client.compat.ResourcePackCompat.dyed(var0, var1);
    }
 
    @Override
@@ -51,6 +47,16 @@ public record DyedSpriteSource(Map<Identifier, Mask> textures, List<DyedSpriteSo
             .forEach(var2x -> var3.putIfAbsent(var2x.withPrefix(var5.source() + "/"), var5.mask()));
       }
 
+      if (var1 instanceof io.github.jemyz3653.coloredm.client.compat.ResourcePackCompat.Access access && access.coloredm$compat() != null) {
+         boolean blocks = this.textures.keySet().stream().anyMatch(id -> id.getPath().startsWith("block/"));
+         boolean items = this.textures.keySet().stream().anyMatch(id -> id.getPath().startsWith("item/"));
+         access.coloredm$compat().extraTextures().forEach((texture, mask) -> {
+            if (blocks && texture.getPath().startsWith("block/") || items && texture.getPath().startsWith("item/")) {
+               var3.putIfAbsent(texture, mask);
+            }
+         });
+      }
+
       for (Entry<Identifier, Mask> var15 : var3.entrySet()) {
          Identifier var16 = var15.getKey();
          Mask var7 = var15.getValue();
@@ -58,6 +64,11 @@ public record DyedSpriteSource(Map<Identifier, Mask> textures, List<DyedSpriteSo
          if (!var8.isEmpty()) {
             for (DyeColor var12 : DyeColor.values()) {
                Identifier var13 = dyedId(var16, var12);
+               Optional<Resource> override = var1.getResource(TEXTURE_ID_CONVERTER.idToFile(var13));
+               if (override.isPresent()) {
+                  var2.add(var13, override.get());
+                  continue;
+               }
                var2.add(var13, var4 -> {
                   SpriteContents var5x = var4.loadSprite(var13, (Resource)var8.get());
                   if (var5x != null) {
